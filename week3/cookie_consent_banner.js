@@ -48,7 +48,6 @@ function saveConsent({ analytics, marketing }) {
 }
 
 function loadAnalyticsIfAllowed() {
-  // TODO: inject <script src="https://analytics.example.com/a.js"> only if allowed
   const consent = getConsent()
   if(!consent || !consent.analytics) return null
   if(document.getElementById(SCRIPT_ID)) return
@@ -64,7 +63,7 @@ function ConsentBanner() {
   const [analytics, setAnalytics] = useState(false)
   const [marketing, setMarketing] = useState(false)
   const [show, setShow] = useState(false)
-const ref = useRef(null)
+  const ref = useRef(null)
   useEffect(()=>{
     setShow(getConsent() === null)
     loadAnalyticsIfAllowed()
